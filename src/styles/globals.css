@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Sora:wght@100..800&display=swap');
+@import 'react-day-picker/style.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply transition-colors duration-250;
+  }
+
+  body {
+    @apply bg-slate-950 text-slate-100 antialiased;
+    font-family: 'Inter', 'system-ui', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', 'system-ui', sans-serif;
+  }
+
+  pre, code {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+}
+
+@layer components {
+  /* Botones */
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium text-sm transition-all duration-250 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-200;
+  }
+
+  .btn-secondary {
+    @apply btn bg-slate-800 text-slate-100 hover:bg-slate-700 focus:ring-slate-600;
+  }
+
+  .btn-ghost {
+    @apply btn text-slate-200 hover:bg-slate-800 focus:ring-slate-600;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-slate-900 rounded-xl border border-slate-800 shadow-sm-dark hover:shadow-md-dark transition-shadow duration-250;
+  }
+
+  .card-interactive {
+    @apply card cursor-pointer hover:border-primary-300;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full px-4 py-2.5 rounded-lg border border-slate-700 bg-slate-900 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-250;
+  }
+
+  .input:disabled {
+    @apply bg-slate-800 text-slate-500 cursor-not-allowed;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary-700 text-primary-50;
+  }
+
+  .badge-success {
+    @apply badge bg-success-700 text-success-50;
+  }
+
+  .badge-warning {
+    @apply badge bg-warning-600 text-slate-950;
+  }
+
+  /* Scrollbar personalizado */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-slate-900;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 rounded-full hover:bg-slate-600;
+  }
+}
+
+@layer components {
+  .rdp-root {
+    --rdp-accent-color: #0284c7;
+    --rdp-background-color: rgba(2, 132, 199, 0.18);
+    --rdp-day-width: 2.4rem;
+    --rdp-day-height: 2.4rem;
+    --rdp-day_button-width: 2.4rem;
+    --rdp-day_button-height: 2.4rem;
+    --rdp-day_button-border-radius: 0.85rem;
+    --rdp-nav_button-width: 2rem;
+    --rdp-nav_button-height: 2rem;
+    margin: 0;
+  }
+
+  .rdp-month_grid {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0.2rem;
+  }
+
+  .rdp-weekday {
+    @apply text-[11px] uppercase tracking-wide text-slate-500 font-medium;
+  }
+
+  .rdp-day_button {
+    @apply text-sm text-slate-300 transition-all duration-200 ease-out;
+  }
+
+  .rdp-day_button:hover {
+    @apply bg-slate-800 text-slate-100 -translate-y-px shadow-sm;
+  }
+
+  .rdp-day_button:focus-visible {
+    @apply outline-none ring-2 ring-primary-500/70 ring-offset-2 ring-offset-slate-950;
+  }
+
+  .rdp-day_button:active {
+    @apply translate-y-0 scale-[0.98];
+  }
+
+  .rdp-selected .rdp-day_button {
+    @apply bg-primary-700 text-white shadow-sm shadow-primary-900/40;
+  }
+
+  .rdp-selected .rdp-day_button:hover {
+    @apply bg-primary-600 text-white;
+  }
+
+  .rdp-today .rdp-day_button {
+    @apply border border-primary-500/60 text-primary-200;
+  }
+
+  .rdp-outside {
+    @apply text-slate-700;
+  }
+
+  .rdp-disabled {
+    @apply text-slate-800;
+  }
+
+  .vimex-calendar .rdp-months {
+    display: block;
+  }
+
+  .vimex-calendar .rdp-month {
+    width: 100%;
+  }
+
+  .vimex-calendar .rdp-month_caption {
+    @apply flex items-center justify-between gap-3 px-1 mb-3;
+  }
+
+  .vimex-calendar .rdp-caption_label {
+    @apply text-sm font-semibold text-slate-100;
+  }
+
+  .vimex-calendar .rdp-nav {
+    @apply flex items-center gap-1;
+  }
+
+  .vimex-calendar .rdp-button_previous,
+  .vimex-calendar .rdp-button_next {
+    @apply transition-all duration-200 ease-out;
+  }
+
+  .vimex-calendar .rdp-button_previous:hover,
+  .vimex-calendar .rdp-button_next:hover {
+    @apply -translate-y-px bg-slate-800 shadow-sm;
+  }
+
+  .vimex-calendar .rdp-button_previous:focus-visible,
+  .vimex-calendar .rdp-button_next:focus-visible {
+    @apply outline-none ring-2 ring-primary-500/70 ring-offset-2 ring-offset-slate-950;
+  }
+
+  .vimex-calendar .rdp-button_previous:active,
+  .vimex-calendar .rdp-button_next:active {
+    @apply translate-y-0 scale-[0.97];
+  }
+}
